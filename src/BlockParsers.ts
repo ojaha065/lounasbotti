@@ -29,6 +29,8 @@ export default class BlockParsers {
 				)
 			),
 
+			...BlockCollection(setIfTruthy(!tomorrowRequest && this.getQuote(), Blocks.Section().text(this.getQuote() || "").end())),
+
 			...lounasBlocks,
 
 			...BlockCollection(setIfTruthy(!tomorrowRequest, [
@@ -177,6 +179,17 @@ export default class BlockParsers {
 			}
 		}
 	
-		return ":knife_fork_plate:";
+		return Md.emoji("knife_fork_plate");
+	}
+
+	private static getQuote(): string | null {
+		switch (new Date().getDay()) {
+			case 1: return Md.blockquote("Hyvä ruoka, parempi mieli!"); // Monday
+			case 2: return Md.blockquote("Nälkä kasvaa syödessä!"); // Tuesday
+			case 3: return Md.blockquote("Syödä pitää, ettei laihdu, työtä tehdä, ettei köyhdy!"); // Wednesday
+			case 4: return Md.blockquote("Puuro miehen tiellä pitää!"); // Thursday
+		}
+
+		return null;
 	}
 }
