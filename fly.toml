@@ -4,15 +4,22 @@
 #
 
 app = "lounasbotti-disec"
-primary_region = "arn"
+primary_region = "fra"
 kill_signal = "SIGINT"
 kill_timeout = "5s"
+swap_size_mb = 512
 
 [deploy]
   strategy = "rolling"
 
 [env]
   NODE_ENV = "production"
+
+[[vm]]
+  memory = "512mb"
+  cpus = 1
+  cpu_kind = "shared"
+  persist_rootfs = "never"
   
 [[restart]]
   policy = "always"
