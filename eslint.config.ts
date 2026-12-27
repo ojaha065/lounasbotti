@@ -56,7 +56,7 @@ export default defineConfig([
 	{
 		name: "Lounasbotti/eslint-config/json",
 		files: ["**/*.json"],
-		ignores: ["package-lock.json"],
+		ignores: ["**/package-lock.json"],
 		extends: [json.configs.recommended],
 		language: "json/json"
 	},
