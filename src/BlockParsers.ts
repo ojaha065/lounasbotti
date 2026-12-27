@@ -8,11 +8,18 @@ import * as WeatherAPI from "./WeatherAPI.js";
 import { View } from "@slack/types";
 
 import * as LounasRepository from "./model/LounasRepository.js";
+import { getRandomInt } from "./Utils.js";
 
 export default class BlockParsers {
 	public static restaurantClosedRegExp = /suljettu|kiinni|kesätau(?:k|o)/;
 
 	private static limitVotesToOneOptionBit = Bits.Option({ text: "Salli käyttäjän äänestää vain yhtä vaihtoehtoa" });
+	private static quotes = [
+		"Hyvä ruoka, parempi mieli!",
+		"Nälkä kasvaa syödessä!",
+		"Syödä pitää, ettei laihdu, työtä tehdä, ettei köyhdy!",
+		"Puuro miehen tiellä pitää!"
+	];
 
 	public static parseMainBlocks(data: LounasResponse[], header: string, settings: Settings, tomorrowRequest: boolean): Readonly<SlackBlockDto>[] {
 		const lounasBlocks: SlackBlockDto[] = [];
@@ -29,7 +36,7 @@ export default class BlockParsers {
 				)
 			),
 
-			...BlockCollection(setIfTruthy(!tomorrowRequest && this.getQuote(), Blocks.Section().text(this.getQuote() || "").end())),
+			...BlockCollection(setIfTruthy(!tomorrowRequest && this.getQuote(), Blocks.Section().text(this.getQuote()).end())),
 
 			...lounasBlocks,
 
@@ -182,14 +189,7 @@ export default class BlockParsers {
 		return Md.emoji("knife_fork_plate");
 	}
 
-	private static getQuote(): string | null {
-		switch (new Date().getDay()) {
-			case 1: return Md.blockquote("Hyvä ruoka, parempi mieli!"); // Monday
-			case 2: return Md.blockquote("Nälkä kasvaa syödessä!"); // Tuesday
-			case 3: return Md.blockquote("Syödä pitää, ettei laihdu, työtä tehdä, ettei köyhdy!"); // Wednesday
-			case 4: return Md.blockquote("Puuro miehen tiellä pitää!"); // Thursday
-		}
-
-		return null;
+	private static getQuote(): string {
+		return Md.blockquote(this.quotes[getRandomInt(0, this.quotes.length - 1)]);
 	}
 }
