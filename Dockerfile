@@ -2,7 +2,10 @@
 
 FROM node:26-alpine AS build_image
 WORKDIR /app
+
 COPY ["package.json", "package-lock.json*", "./"]
+COPY domutils-compat ./domutils-compat
+
 RUN npm install --no-fund --no-audit
 COPY . .
 
@@ -18,6 +21,7 @@ WORKDIR /app
 COPY --from=build_image /app/package.json ./package.json
 COPY --from=build_image /app/dist ./dist
 COPY --from=build_image /app/node_modules ./node_modules
+COPY --from=build_image /app/domutils-compat ./domutils-compat
 
 RUN chown -R 1000:1000 /app
 USER 1000
